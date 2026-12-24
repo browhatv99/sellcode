@@ -1,0 +1,56 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1000 540" role="img" aria-labelledby="title desc">
+  <title id="title">TidyFlow Auto file organizer</title>
+  <desc id="desc">A local folder tree compares scattered downloads with a clean organized folder structure.</desc>
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
+      <stop stop-color="#1c2029"/>
+      <stop offset="1" stop-color="#11151d"/>
+    </linearGradient>
+    <linearGradient id="accent" x1="0" y1="0" x2="1" y2="1">
+      <stop stop-color="#a7efc0"/>
+      <stop offset="1" stop-color="#62ca91"/>
+    </linearGradient>
+  </defs>
+  <rect width="1000" height="540" rx="28" fill="url(#bg)"/>
+  <path d="M28 0h944a28 28 0 0 1 28 28v52H0V28A28 28 0 0 1 28 0Z" fill="#252a35"/>
+  <circle cx="34" cy="39" r="7" fill="#f27e78"/>
+  <circle cx="58" cy="39" r="7" fill="#f1c16c"/>
+  <circle cx="82" cy="39" r="7" fill="#70d294"/>
+  <rect x="128" y="22" width="214" height="34" rx="10" fill="#1b1f28"/>
+  <path d="M147 34h12l7 8-7 8h-12l7-8-7-8Z" fill="url(#accent)"/>
+  <text x="176" y="45" fill="#f0f2f5" font-family="Inter,system-ui,sans-serif" font-size="14" font-weight="650">TidyFlow Auto</text>
+  <rect x="799" y="22" width="150" height="34" rx="17" fill="#20372c"/>
+  <circle cx="820" cy="39" r="5" fill="#81dda0"/>
+  <text x="834" y="44" fill="#a8e9bd" font-family="Inter,system-ui,sans-serif" font-size="11" font-weight="650">LOCAL ONLY</text>
+
+  <text x="42" y="125" fill="#8f98a9" font-family="Inter,system-ui,sans-serif" font-size="12" font-weight="700" letter-spacing="1.5">BEFORE</text>
+  <text x="530" y="125" fill="#a7efc0" font-family="Inter,system-ui,sans-serif" font-size="12" font-weight="700" letter-spacing="1.5">AFTER · ORGANIZED</text>
+  <rect x="34" y="145" width="392" height="340" rx="16" fill="#242a35" stroke="#343b49"/>
+  <rect x="485" y="145" width="481" height="340" rx="16" fill="#1c2b25" stroke="#31473a"/>
+
+  <text x="62" y="185" fill="#e5e8ee" font-family="Inter,system-ui,sans-serif" font-size="15" font-weight="650">Downloads</text>
+  <text x="62" y="216" fill="#7f8999" font-family="Inter,system-ui,sans-serif" font-size="11">Mixed files · 47 items</text>
+  <path d="M68 248v194m0-163h18m-18 48h18m-18 48h18m-18 48h18" fill="none" stroke="#576173" stroke-width="2"/>
+  <g font-family="Inter,system-ui,sans-serif" font-size="12">
+    <path d="M91 235h18l8 8v20H91z" fill="#e9b85e"/><text x="128" y="253" fill="#dfe2e8">invoice-final.pdf</text><text x="357" y="253" fill="#8790a0">PDF</text>
+    <path d="M91 283h18l8 8v20H91z" fill="#d77c7c"/><text x="128" y="301" fill="#dfe2e8">photo_0421.jpg</text><text x="349" y="301" fill="#8790a0">Image</text>
+    <path d="M91 331h18l8 8v20H91z" fill="#829ce8"/><text x="128" y="349" fill="#dfe2e8">budget-v3.xlsx</text><text x="353" y="349" fill="#8790a0">Sheet</text>
+    <path d="M91 379h18l8 8v20H91z" fill="#a88ce7"/><text x="128" y="397" fill="#dfe2e8">brand-assets.zip</text><text x="347" y="397" fill="#8790a0">Archive</text>
+    <path d="M91 427h18l8 8v20H91z" fill="#d77c7c"/><text x="128" y="445" fill="#dfe2e8">photo_0421-copy.jpg</text><text x="349" y="445" fill="#d77c7c">Duplicate</text>
+  </g>
+
+  <circle cx="455" cy="315" r="25" fill="#283b31" stroke="#3b6048"/>
+  <path d="M444 315h20m-8-8 8 8-8 8" fill="none" stroke="#a7efc0" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
+
+  <text x="513" y="185" fill="#edf4ef" font-family="Inter,system-ui,sans-serif" font-size="15" font-weight="650">Your folders</text>
+  <text x="513" y="216" fill="#92aa9a" font-family="Inter,system-ui,sans-serif" font-size="11">Sorted automatically on this device</text>
+  <path d="M526 251v178m0-147h19m-19 48h19m-19 48h19m-19 48h19" fill="none" stroke="#557461" stroke-width="2"/>
+  <g font-family="Inter,system-ui,sans-serif" font-size="12">
+    <path d="M551 237h21l8 8v19h-29z" fill="#e9b85e"/><text x="593" y="255" fill="#e4eee7" font-weight="650">Documents</text><text x="878" y="255" fill="#91aa9a">12 files</text>
+    <path d="M551 283h21l8 8v19h-29z" fill="#829ce8"/><text x="593" y="301" fill="#e4eee7" font-weight="650">Spreadsheets</text><text x="878" y="301" fill="#91aa9a">8 files</text>
+    <path d="M551 329h21l8 8v19h-29z" fill="#d77c7c"/><text x="593" y="347" fill="#e4eee7" font-weight="650">Photos</text><text x="878" y="347" fill="#91aa9a">18 files</text>
+    <path d="M551 375h21l8 8v19h-29z" fill="#a88ce7"/><text x="593" y="393" fill="#e4eee7" font-weight="650">Projects</text><text x="878" y="393" fill="#91aa9a">9 files</text>
+    <path d="m554 438 5 5 10-11" fill="none" stroke="#9de3b2" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round"/>
+    <text x="580" y="446" fill="#a7efc0" font-size="11">18 duplicate files cleaned</text>
+  </g>
+</svg>

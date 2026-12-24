@@ -1,0 +1,86 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 900 540" role="img" aria-labelledby="title desc">
+  <title id="title">PixelVault Studio photo editor</title>
+  <desc id="desc">A desktop photo editor shows an offline AI badge and a before-and-after image comparison slider.</desc>
+  <defs>
+    <linearGradient id="chrome" x1="0" y1="0" x2="1" y2="1">
+      <stop stop-color="#242833"/>
+      <stop offset="1" stop-color="#171b24"/>
+    </linearGradient>
+    <linearGradient id="beforeSky" x1="0" y1="0" x2="0" y2="1">
+      <stop stop-color="#d8dddf"/>
+      <stop offset="1" stop-color="#aebac0"/>
+    </linearGradient>
+    <linearGradient id="afterSky" x1="0" y1="0" x2="0" y2="1">
+      <stop stop-color="#8cc8e5"/>
+      <stop offset="1" stop-color="#f1c68a"/>
+    </linearGradient>
+    <linearGradient id="mountain" x1="0" y1="0" x2="0" y2="1">
+      <stop stop-color="#78949b"/>
+      <stop offset="1" stop-color="#3a6161"/>
+    </linearGradient>
+    <clipPath id="canvas">
+      <rect x="235" y="133" width="450" height="313" rx="14"/>
+    </clipPath>
+    <clipPath id="before">
+      <rect x="235" y="133" width="222" height="313"/>
+    </clipPath>
+  </defs>
+  <rect width="900" height="540" rx="26" fill="#e9eaf0"/>
+  <path d="M26 0h848a26 26 0 0 1 26 26v52H0V26A26 26 0 0 1 26 0Z" fill="url(#chrome)"/>
+  <circle cx="30" cy="39" r="6" fill="#f27e78"/><circle cx="51" cy="39" r="6" fill="#f1c16c"/><circle cx="72" cy="39" r="6" fill="#70d294"/>
+  <path d="M108 28h20l-10 19h-20z" fill="#9b8cf0"/>
+  <text x="138" y="45" fill="#f5f5fa" font-family="Inter,system-ui,sans-serif" font-size="14" font-weight="700">PixelVault Studio</text>
+  <rect x="724" y="23" width="145" height="31" rx="15" fill="#20372c"/>
+  <circle cx="743" cy="38" r="4" fill="#81dda0"/>
+  <text x="755" y="42" fill="#a8e9bd" font-family="Inter,system-ui,sans-serif" font-size="10" font-weight="700">OFFLINE AI</text>
+
+  <rect x="0" y="78" width="210" height="462" fill="#f7f7fa"/>
+  <text x="22" y="112" fill="#363744" font-family="Inter,system-ui,sans-serif" font-size="12" font-weight="700">EDIT IMAGE</text>
+  <text x="22" y="147" fill="#777987" font-family="Inter,system-ui,sans-serif" font-size="10" font-weight="600">AI TOOLS</text>
+  <rect x="18" y="160" width="174" height="36" rx="8" fill="#eeebff"/>
+  <circle cx="37" cy="178" r="8" fill="#8172df"/>
+  <path d="m34 178 2 2 4-5" fill="none" stroke="#fff" stroke-width="1.5" stroke-linecap="round"/>
+  <text x="54" y="182" fill="#5145a7" font-family="Inter,system-ui,sans-serif" font-size="11" font-weight="650">Background removal</text>
+  <g font-family="Inter,system-ui,sans-serif" font-size="11" fill="#656775">
+    <text x="23" y="224">Upscale image</text>
+    <text x="23" y="261">Color correction</text>
+    <text x="23" y="298">Retouch</text>
+  </g>
+  <path d="M20 321h171" stroke="#e2e3e9"/>
+  <text x="22" y="349" fill="#777987" font-family="Inter,system-ui,sans-serif" font-size="10" font-weight="600">UPSCALE</text>
+  <rect x="20" y="362" width="170" height="34" rx="7" fill="#fff" stroke="#e1e2e8"/>
+  <text x="33" y="383" fill="#3d3e4a" font-family="Inter,system-ui,sans-serif" font-size="11">2× resolution</text>
+  <path d="m174 376 5 5-5 5" fill="none" stroke="#858795" stroke-width="1.5"/>
+  <rect x="20" y="416" width="170" height="34" rx="7" fill="#f3f1ff"/>
+  <text x="39" y="438" fill="#6556c2" font-family="Inter,system-ui,sans-serif" font-size="10" font-weight="700">Process on this device</text>
+
+  <rect x="235" y="133" width="450" height="313" rx="14" fill="#fff" stroke="#d8d9e1"/>
+  <g clip-path="url(#canvas)">
+    <rect x="235" y="133" width="450" height="313" fill="url(#afterSky)"/>
+    <circle cx="584" cy="214" r="37" fill="#ffe0a0"/>
+    <path d="m215 367 100-124 67 75 92-133 94 126 70-80 85 116v120H215z" fill="url(#mountain)"/>
+    <path d="m386 318 86-133 47 63-38-17-28 31-24-7z" fill="#dce9e8" opacity=".88"/>
+    <path d="m493 310 73-103 52 73-31-16-26 22-22-5z" fill="#e9efea" opacity=".84"/>
+    <path d="M235 357q88-33 174 9t276-4v110H235z" fill="#456f62"/>
+    <g clip-path="url(#before)">
+      <rect x="235" y="133" width="222" height="313" fill="url(#beforeSky)"/>
+      <circle cx="370" cy="214" r="37" fill="#d1d6d0"/>
+      <path d="m215 367 100-124 67 75 92-133 94 126 70-80 85 116v120H215z" fill="#69797e"/>
+      <path d="m386 318 86-133 47 63-38-17-28 31-24-7z" fill="#c5cdcc"/>
+      <path d="m493 310 73-103 52 73-31-16-26 22-22-5z" fill="#d6dbd6"/>
+      <path d="M235 357q88-33 174 9t276-4v110H235z" fill="#5b716b"/>
+      <rect x="235" y="133" width="222" height="313" fill="#626d78" opacity=".17"/>
+    </g>
+  </g>
+  <path d="M457 133v313" stroke="#fff" stroke-width="3"/>
+  <circle cx="457" cy="290" r="16" fill="#fff" stroke="#d6d8df"/>
+  <path d="m453 285-5 5 5 5m8-10 5 5-5 5" fill="none" stroke="#636575" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+  <rect x="251" y="149" width="60" height="23" rx="6" fill="#1d2230" opacity=".82"/>
+  <text x="267" y="164" fill="#fff" font-family="Inter,system-ui,sans-serif" font-size="9" font-weight="700">BEFORE</text>
+  <rect x="609" y="149" width="60" height="23" rx="6" fill="#1d2230" opacity=".82"/>
+  <text x="624" y="164" fill="#fff" font-family="Inter,system-ui,sans-serif" font-size="9" font-weight="700">AFTER</text>
+  <path d="M235 473h450" stroke="#d9dbe2"/>
+  <text x="235" y="500" fill="#707280" font-family="Inter,system-ui,sans-serif" font-size="10">Drag the slider to compare</text>
+  <rect x="598" y="481" width="87" height="28" rx="7" fill="#7567d9"/>
+  <text x="619" y="499" fill="#fff" font-family="Inter,system-ui,sans-serif" font-size="10" font-weight="700">Export</text>
+</svg>
