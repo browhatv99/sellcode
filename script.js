@@ -59,6 +59,7 @@ function selectBundle() {
     name: "Desktop Toolkit Bundle",
     price: 44,
     detail: "Three app licenses",
+    product: "DesktopToolkit",
     isBundle: true
   });
   renderCart();
@@ -86,7 +87,7 @@ function renderCart() {
       <div class="cart-thumb">&lt;/&gt;</div>
       <div class="cart-item-copy">
         <strong>${item.name}</strong>
-          <small>$${item.price} · ${item.detail}</small>
+        <small>$${item.price} · ${item.detail}</small>
       </div>
       <button class="remove-item" type="button" data-index="${index}" aria-label="Remove ${item.name}">×</button>
     </div>
@@ -101,22 +102,27 @@ function renderCart() {
 
 document.querySelectorAll(".add-btn").forEach(button => {
   button.addEventListener("click", () => {
-      if (button.dataset.bundle === "true") {
-        selectBundle();
-        return;
-      }
+    if (button.dataset.bundle === "true") {
+      selectBundle();
+      return;
+    }
 
-      if (cart.some(item => item.isBundle)) {
-        showToast("This app is already included in your bundle");
-        return;
-      }
+    if (cart.some(item => item.isBundle)) {
+      showToast("This app is already included in your bundle");
+      return;
+    }
 
-      if (cart.some(item => item.name === button.dataset.name)) {
-        showToast(`${button.dataset.name} is already in your cart`);
-        return;
-      }
+    if (cart.some(item => item.name === button.dataset.name)) {
+      showToast(`${button.dataset.name} is already in your cart`);
+      return;
+    }
 
-      cart.push({ name: button.dataset.name, price: Number(button.dataset.price), detail: "Single-app license" });
+    cart.push({
+      name: button.dataset.name,
+      price: Number(button.dataset.price),
+      detail: "Single-app license",
+      product: button.dataset.product
+    });
     renderCart();
     showToast(`${button.dataset.name} added to cart`);
   });
@@ -148,5 +154,11 @@ checkoutModal.addEventListener("click", event => {
 
 checkoutForm.addEventListener("submit", event => {
   event.preventDefault();
-  showToast("Checkout is a demo. Connect a payment provider before accepting orders.");
+  if (!cart.length) {
+    showToast("Add a product before continuing to checkout");
+    return;
+  }
+
+  const product = cart.length === 1 ? cart[0].product : "MultipleApps";
+  window.location.assign(`./success.html?order_id=TEST123&product=${encodeURIComponent(product)}`);
 });

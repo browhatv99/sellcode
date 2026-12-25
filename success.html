@@ -1,0 +1,68 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Your sellcode demo order confirmation and license details.">
+  <meta name="theme-color" content="#17171c">
+  <title>Order complete — sellcode</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="./styles.css">
+</head>
+<body class="dark success-page">
+  <header class="nav-wrap">
+    <nav class="nav container" aria-label="Main navigation">
+      <a class="brand" href="./index.html" aria-label="sellcode home">
+        <span class="brand-mark">&lt;/&gt;</span>
+        <span>sellcode</span>
+      </a>
+      <a class="success-nav-link" href="./index.html">Back to store <span>→</span></a>
+    </nav>
+  </header>
+
+  <main class="success-main">
+    <div class="success-glow"></div>
+    <section class="success-card" aria-labelledby="successTitle">
+      <div class="success-check" aria-hidden="true">
+        <svg viewBox="0 0 24 24"><path d="m5 12 4.5 4.5L19 7"/></svg>
+      </div>
+      <span class="section-kicker">Demo checkout</span>
+      <h1 id="successTitle">Thanks for trying sellcode</h1>
+      <p class="success-intro">Your demo order for <strong id="productName">your product</strong> is ready.</p>
+      <div class="order-number">Demo order <strong id="orderId">TEST123</strong></div>
+
+      <div class="license-panel">
+        <div class="license-heading">
+          <div>
+            <span class="section-kicker">Demo license key</span>
+            <p>Single-owner license · For preview only</p>
+          </div>
+          <span class="license-status">DEMO</span>
+        </div>
+        <div class="license-key-row">
+          <code id="licenseKey">SC-2026-XXXX-XXXX</code>
+          <button class="copy-key" id="copyKey" type="button" aria-label="Copy demo license key">Copy</button>
+        </div>
+        <p class="copy-status" id="copyStatus" role="status" aria-live="polite"></p>
+      </div>
+
+      <a class="button button-primary download-button" id="downloadButton" download="sellcode-demo-license.txt">
+        Download demo license <span>↓</span>
+      </a>
+      <p class="success-note">This is a checkout preview. No payment was taken, this demo key does not activate software, and app installer downloads are not connected yet.</p>
+      <a class="success-return" href="./index.html">Return to the storefront</a>
+    </section>
+  </main>
+
+  <footer class="success-footer">
+    <div class="container footer-inner">
+      <a class="brand" href="./index.html"><span class="brand-mark">&lt;/&gt;</span><span>sellcode</span></a>
+      <p>© 2026 sellcode. Built for builders.</p>
+      <span class="footer-demo">Demo storefront</span>
+    </div>
+  </footer>
+  <script type="module" src="./success.js"></script>
+</body>
+</html>
