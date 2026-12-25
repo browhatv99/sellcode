@@ -2,22 +2,22 @@ const PRODUCTS = {
   tidyflow: {
     name: "TidyFlow Auto",
     amountTHB: 720,
-    qr: "./assets/qr-promptpay.png"
+    qr: "./assets/qr-promptpay.jpg"
   },
   pixelvault: {
     name: "PixelVault Studio",
     amountTHB: 500,
-    qr: "./assets/qr-promptpay.png"
+    qr: "./assets/qr-promptpay.jpg"
   },
   clipvault: {
     name: "ClipVault Pro",
     amountTHB: 540,
-    qr: "./assets/qr-promptpay.png"
+    qr: "./assets/qr-promptpay.jpg"
   },
   bundle: {
     name: "All-in-One Bundle",
     amountTHB: 1580,
-    qr: "./assets/qr-promptpay.png"
+    qr: "./assets/qr-promptpay.jpg"
   }
 };
 
