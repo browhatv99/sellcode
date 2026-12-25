@@ -2,22 +2,22 @@ const PRODUCTS = {
   tidyflow: {
     name: "TidyFlow Auto",
     amountTHB: 720,
-    qr: "assets/qr-tidyflow.png"
+    qr: "./assets/qr-promptpay.png"
   },
   pixelvault: {
     name: "PixelVault Studio",
     amountTHB: 500,
-    qr: "assets/qr-pixelvault.png"
+    qr: "./assets/qr-promptpay.png"
   },
   clipvault: {
     name: "ClipVault Pro",
     amountTHB: 540,
-    qr: "assets/qr-clipvault.png"
+    qr: "./assets/qr-promptpay.png"
   },
   bundle: {
     name: "All-in-One Bundle",
     amountTHB: 1580,
-    qr: "assets/qr-bundle.png"
+    qr: "./assets/qr-promptpay.png"
   }
 };
 
@@ -99,16 +99,9 @@ function openPromptPay(key) {
   promptPayCopyStatus.textContent = "";
   promptPayQrUnavailable.hidden = true;
   promptPayQr.hidden = false;
-  promptPayQr.dataset.fallbackApplied = "false";
-  promptPayQr.src = `./${product.qr}`;
+  promptPayQr.src = product.qr;
   promptPayQr.alt = `PromptPay QR code for ${product.name}, ${formatTHB(product.amountTHB)}`;
   promptPayQr.onerror = () => {
-    if (promptPayQr.dataset.fallbackApplied !== "true") {
-      promptPayQr.dataset.fallbackApplied = "true";
-      promptPayQr.src = "./assets/qr-promptpay.png";
-      return;
-    }
-
     promptPayQr.hidden = true;
     promptPayQrUnavailable.hidden = false;
   };
