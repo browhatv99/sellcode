@@ -91,7 +91,7 @@
           </div>
           <div class="floating-card floating-license">
             <span class="check-icon">✓</span>
-            <div><strong>License activated</strong><small>Instant delivery</small></div>
+            <div><strong>Slip received</strong><small>Verification pending</small></div>
           </div>
         </div>
       </div>
@@ -114,10 +114,10 @@
             <p class="featured-tagline">No subscription. No cloud uploads. Clean files in one click.</p>
             <p class="featured-description">Automatically organize files and folders, then find and remove duplicates. Your files stay on your device.</p>
             <div class="featured-purchase">
-              <strong>$20 <small>one-time</small></strong>
+              <strong>฿720 <small>one-time</small></strong>
               <div class="purchase-actions">
-                <a class="add-btn stripe-buy" href="https://buy.stripe.com/test_dRm9AVbpG64m8pfgdaew800">Buy now <span>→</span></a>
-                <button class="cart-add-btn" type="button" data-name="TidyFlow Auto" data-product="TidyFlow" data-price="20" aria-label="Add TidyFlow Auto to cart">+</button>
+                <button class="add-btn pp-buy" type="button" data-pp-product="tidyflow">Pay with PromptPay <span>→</span></button>
+                <button class="cart-add-btn" type="button" data-name="TidyFlow Auto" data-product="tidyflow" data-price="720" aria-label="Add TidyFlow Auto to cart">+</button>
               </div>
             </div>
           </div>
@@ -140,10 +140,10 @@
               <h3>PixelVault Studio</h3>
               <p>Offline AI photo editor, background remover, and upscaler.</p>
               <div class="product-footer">
-                <strong>$14 <small>one-time</small></strong>
+                <strong>฿500 <small>one-time</small></strong>
                 <div class="purchase-actions">
-                  <a class="add-btn stripe-buy" href="https://buy.stripe.com/test_7sY8wR79qeAS6h70ecew802">Buy now <span>→</span></a>
-                  <button class="cart-add-btn" type="button" data-name="PixelVault Studio" data-product="PixelVault" data-price="14" aria-label="Add PixelVault Studio to cart">+</button>
+                  <button class="add-btn pp-buy" type="button" data-pp-product="pixelvault">Pay with PromptPay <span>→</span></button>
+                  <button class="cart-add-btn" type="button" data-name="PixelVault Studio" data-product="pixelvault" data-price="500" aria-label="Add PixelVault Studio to cart">+</button>
                 </div>
               </div>
             </div>
@@ -158,10 +158,10 @@
               <h3>ClipVault Pro</h3>
               <p>Clipboard history, snippets, and AI prompt manager.</p>
               <div class="product-footer">
-                <strong>$15 <small>one-time</small></strong>
+                <strong>฿540 <small>one-time</small></strong>
                 <div class="purchase-actions">
-                  <a class="add-btn stripe-buy" href="https://buy.stripe.com/test_5kQ00l9hy8cu5d33qoew801">Buy now <span>→</span></a>
-                  <button class="cart-add-btn" type="button" data-name="ClipVault Pro" data-product="ClipVault" data-price="15" aria-label="Add ClipVault Pro to cart">+</button>
+                  <button class="add-btn pp-buy" type="button" data-pp-product="clipvault">Pay with PromptPay <span>→</span></button>
+                  <button class="cart-add-btn" type="button" data-name="ClipVault Pro" data-product="clipvault" data-price="540" aria-label="Add ClipVault Pro to cart">+</button>
                 </div>
               </div>
             </div>
@@ -176,14 +176,14 @@
             </div>
             <div class="product-info">
               <span class="category">Complete bundle</span>
-              <h3>Desktop Toolkit</h3>
+              <h3>All-in-One Bundle</h3>
               <p>TidyFlow Auto, PixelVault Studio, and ClipVault Pro.</p>
-              <div class="bundle-pricing"><del>$49</del><strong>$44</strong><span>Save $5</span></div>
+              <div class="bundle-pricing"><strong>฿1,580</strong></div>
               <div class="product-footer">
-                <strong>$44 <small>one-time</small></strong>
+                <strong>฿1,580 <small>one-time</small></strong>
                 <div class="purchase-actions">
-                  <a class="add-btn stripe-buy" href="https://buy.stripe.com/test_cNicN7alCdwO9tj9OMew803">Buy bundle <span>→</span></a>
-                  <button class="cart-add-btn" type="button" data-name="Desktop Toolkit Bundle" data-product="DesktopToolkit" data-price="44" data-bundle="true" aria-label="Add Desktop Toolkit bundle to cart">+</button>
+                  <button class="add-btn pp-buy" type="button" data-pp-product="bundle">Pay with PromptPay <span>→</span></button>
+                  <button class="cart-add-btn" type="button" data-name="All-in-One Bundle" data-product="bundle" data-price="1580" data-bundle="true" aria-label="Add All-in-One Bundle to cart">+</button>
                 </div>
               </div>
             </div>
@@ -196,8 +196,8 @@
       <div class="container benefit-grid">
         <div class="benefit">
           <span class="benefit-icon">⚡</span>
-          <h3>Instant delivery</h3>
-          <p>Get your license key and files immediately after purchase.</p>
+          <h3>Verified delivery</h3>
+          <p>License delivery follows manual payment-slip verification.</p>
         </div>
         <div class="benefit">
           <span class="benefit-icon">◇</span>
@@ -267,13 +267,38 @@
     </div>
     <div class="drawer-footer" id="drawerFooter" hidden>
       <div class="cart-upsell" id="cartUpsell" hidden>
-        <div><strong>Get all three apps for $44</strong><small>$49 separately — save $5</small></div>
+        <div><strong>Get all three apps for ฿1,580</strong><small>One bundle payment</small></div>
         <button id="upgradeBundle" type="button">Switch to bundle</button>
       </div>
-      <div class="subtotal"><span>Subtotal</span><strong id="cartTotal">$0</strong></div>
-      <button class="button button-primary checkout-btn" id="checkoutButton" type="button">Continue to Stripe <span>→</span></button>
+      <div class="subtotal"><span>Total</span><strong id="cartTotal">฿0</strong></div>
+      <button class="button button-primary checkout-btn" id="checkoutButton" type="button">Continue with PromptPay <span>→</span></button>
     </div>
   </aside>
+
+  <dialog class="pp-modal" id="pp-modal" aria-labelledby="pp-title" aria-describedby="pp-verification-notice">
+    <button class="modal-close" id="pp-close" type="button" aria-label="Close PromptPay checkout">×</button>
+    <div class="pp-modal-content">
+      <span class="section-kicker">PromptPay checkout</span>
+      <h2 id="pp-title">Pay with PromptPay</h2>
+      <p class="pp-product-name" id="pp-product-name"></p>
+      <p class="pp-amount" id="pp-amount"></p>
+      <div class="pp-qr-frame">
+        <img id="pp-qr" alt="PromptPay payment QR code">
+        <p id="pp-qr-unavailable" hidden>QR image not available yet. Please contact us for payment details.</p>
+      </div>
+      <p class="pp-verification-notice" id="pp-verification-notice">
+        Manual payment-slip verification is required before license delivery. No active license key is issued automatically.
+      </p>
+      <div class="pp-order-reference">
+        <span>Payment reference</span>
+        <div><code id="pp-order-id"></code><button id="pp-copy-reference" type="button">Copy</button></div>
+        <p id="pp-copy-status" role="status" aria-live="polite"></p>
+      </div>
+      <a class="pp-slip-link" href="#submit-slip">Submit your payment slip</a>
+      <a class="button button-primary pp-confirm" id="pp-confirm" href="#">I’ve submitted my slip <span>→</span></a>
+      <p class="pp-modal-footnote">The order page will show your order details as pending verification.</p>
+    </div>
+  </dialog>
 
   <div class="toast" id="toast" role="status" aria-live="polite">Added to cart</div>
   <script type="module" src="./script.js"></script>

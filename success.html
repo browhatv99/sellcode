@@ -28,18 +28,19 @@
       <div class="success-check" aria-hidden="true">
         <svg viewBox="0 0 24 24"><path d="m5 12 4.5 4.5L19 7"/></svg>
       </div>
-      <span class="section-kicker">Order details</span>
-      <h1 id="successTitle">Thanks for your purchase</h1>
-      <p class="success-intro">Order details for <strong id="productName">your product</strong>.</p>
+      <span class="section-kicker" id="orderStatus">Order details</span>
+      <h1 id="successTitle">Thanks for your order</h1>
+      <p class="success-intro" id="successIntro">Order details for <strong id="productName">your product</strong>.</p>
       <div class="order-number">Order reference <strong id="orderId">—</strong></div>
+      <div class="order-amount" id="orderAmount" hidden></div>
 
       <div class="license-panel">
         <div class="license-heading">
           <div>
-            <span class="section-kicker">Sample license key</span>
-            <p>Single-owner license · Sample only</p>
+            <span class="section-kicker" id="licenseStatus">Sample license key</span>
+            <p id="licenseNotice">Single-owner license · Sample only</p>
           </div>
-          <span class="license-status">SAMPLE</span>
+          <span class="license-status" id="licenseBadge">SAMPLE</span>
         </div>
         <div class="license-key-row">
           <code id="licenseKey">SC-2026-XXXX-XXXX</code>
@@ -51,7 +52,9 @@
       <a class="button button-primary download-button" id="downloadButton" download="sellcode-license-sample.txt">
         Download license receipt <span>↓</span>
       </a>
-      <p class="success-note">This sample key will not activate software. Automated license delivery and app installer downloads are not connected yet. Stripe links currently use test mode.</p>
+      <button class="copy-summary-button" id="copySummary" type="button" hidden>Copy payment summary for slip submission</button>
+      <p class="copy-status" id="summaryCopyStatus" role="status" aria-live="polite"></p>
+      <p class="success-note" id="successNote">This sample key will not activate software. Automated license delivery and app installer downloads are not connected yet.</p>
       <a class="success-return" href="./index.html">Return to the storefront</a>
     </section>
   </main>
@@ -60,7 +63,7 @@
     <div class="container footer-inner">
       <a class="brand" href="./index.html"><span class="brand-mark">&lt;/&gt;</span><span>sellcode</span></a>
       <p>© 2026 sellcode. Built for builders.</p>
-      <span class="footer-mode">Stripe test mode</span>
+      <span class="footer-mode">PromptPay · manual verification</span>
     </div>
   </footer>
   <script type="module" src="./success.js"></script>

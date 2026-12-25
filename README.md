@@ -20,13 +20,15 @@ Vite uses a relative asset base so the built site works from a GitHub Pages proj
 
 GitHub Actions builds `dist/` and deploys it to GitHub Pages whenever changes are pushed to `main`.
 
-The storefront uses Stripe test Payment Links. Set each link's post-payment redirect in Stripe to the matching URL below so Stripe returns to `success.html` with the Checkout Session ID:
+## PromptPay checkout
 
-| Product | Stripe return URL |
-| --- | --- |
-| TidyFlow Auto | `https://browhatv99.github.io/sellcode/success.html?order_id={CHECKOUT_SESSION_ID}&product=TidyFlow` |
-| PixelVault Studio | `https://browhatv99.github.io/sellcode/success.html?order_id={CHECKOUT_SESSION_ID}&product=PixelVault` |
-| ClipVault Pro | `https://browhatv99.github.io/sellcode/success.html?order_id={CHECKOUT_SESSION_ID}&product=ClipVault` |
-| All-in-One Bundle | `https://browhatv99.github.io/sellcode/success.html?order_id={CHECKOUT_SESSION_ID}&product=DesktopToolkit` |
+Product purchase buttons open a PromptPay QR modal with these prices: TidyFlow Auto (฿720), PixelVault Studio (฿500), ClipVault Pro (฿540), or the All-in-One Bundle (฿1,580). The product-specific QR files are optional; add the following local assets to `assets/`:
 
-The links are in Stripe test mode. The success page reads `order_id` and `product` from the return URL. Its sample license key and receipt do not verify payment, issue real licenses, or provide app installers. Cart checkout supports a single product or the bundle; for multiple individual products, choose one product or switch to the all-in-one bundle.
+- `qr-tidyflow.png`
+- `qr-pixelvault.png`
+- `qr-clipvault.png`
+- `qr-bundle.png`
+
+If a product-specific image is missing, the modal tries `assets/qr-promptpay.png`. Add this generic fallback image before accepting payments; without it, the modal shows a QR-unavailable notice. Use real PromptPay QR images that match the displayed recipient and amount.
+
+This static site does not verify payment slips or issue active license keys automatically. Customers must submit their slip for manual verification. The success page accepts `method`, `order_id`, `product`, and `amount_thb` query parameters; a displayed sample key and downloadable receipt are non-activating placeholders. Connect the “Submit your payment slip” link to a real submission channel before launch. Cart checkout supports one individual product or the bundle; for multiple individual products, choose one product or switch to the bundle.
