@@ -1,5 +1,5 @@
 const params = new URLSearchParams(window.location.search);
-const orderId = params.get("order_id");
+const orderId = (params.get("order_id") || "").trim();
 
 if (!orderId) {
   window.location.replace("./index.html");
@@ -11,8 +11,8 @@ if (!orderId) {
     DesktopToolkit: "Desktop Toolkit Bundle",
     MultipleApps: "Multiple apps"
   };
-  const requestedProduct = params.get("product") || "";
-  const productName = productNames[requestedProduct] || requestedProduct || "Your product";
+  const requestedProduct = (params.get("product") || "").trim();
+  const productName = productNames[requestedProduct] || "Your product";
   const licenseKey = "SC-2026-XXXX-XXXX";
   const safeOrderId = orderId.slice(0, 80);
 
@@ -20,12 +20,12 @@ if (!orderId) {
   document.querySelector("#orderId").textContent = safeOrderId;
 
   const receipt = [
-    "sellcode demo license receipt",
-    `Demo order: ${safeOrderId}`,
+    "sellcode license receipt",
+    `Order reference: ${safeOrderId}`,
     `Product: ${productName}`,
-    `Demo license key: ${licenseKey}`,
+    `Sample license key: ${licenseKey}`,
     "",
-    "This is a demo receipt. It is not a payment confirmation or an activation key."
+    "This sample key is not an activation key. Stripe test mode is in use."
   ].join("\n");
   document.querySelector("#downloadButton").href =
     `data:text/plain;charset=utf-8,${encodeURIComponent(receipt)}`;
@@ -35,7 +35,7 @@ if (!orderId) {
 
     try {
       await navigator.clipboard.writeText(licenseKey);
-      status.textContent = "Demo key copied.";
+      status.textContent = "Sample key copied.";
     } catch {
       status.textContent = "Clipboard access is unavailable. Select the key and copy it manually.";
     }

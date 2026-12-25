@@ -11,11 +11,14 @@ const cartTotal = document.querySelector("#cartTotal");
 const cartUpsell = document.querySelector("#cartUpsell");
 const upgradeBundle = document.querySelector("#upgradeBundle");
 const checkoutButton = document.querySelector("#checkoutButton");
-const checkoutModal = document.querySelector("#checkoutModal");
-const closeModal = document.querySelector("#closeModal");
-const checkoutForm = document.querySelector("#checkoutForm");
 const toast = document.querySelector("#toast");
 const themeButton = document.querySelector("#themeButton");
+const stripePaymentLinks = {
+  TidyFlow: "https://buy.stripe.com/test_dRm9AVbpG64m8pfgdaew800",
+  PixelVault: "https://buy.stripe.com/test_7sY8wR79qeAS6h70ecew802",
+  ClipVault: "https://buy.stripe.com/test_5kQ00l9hy8cu5d33qoew801",
+  DesktopToolkit: "https://buy.stripe.com/test_cNicN7alCdwO9tj9OMew803"
+};
 
 themeButton.addEventListener("click", () => {
   document.body.classList.toggle("dark");
@@ -60,6 +63,7 @@ function selectBundle() {
     price: 44,
     detail: "Three app licenses",
     product: "DesktopToolkit",
+    stripeUrl: stripePaymentLinks.DesktopToolkit,
     isBundle: true
   });
   renderCart();
@@ -96,11 +100,9 @@ function renderCart() {
   drawerFooter.hidden = false;
   cartUpsell.hidden = cart.some(item => item.isBundle);
   cartTotal.textContent = `$${getTotal()}`;
-  document.querySelector("#summaryTotal").textContent = `$${getTotal()}`;
-  document.querySelector("#summaryName").textContent = `${cart.length} ${cart.length === 1 ? "product" : "products"}`;
 }
 
-document.querySelectorAll(".add-btn").forEach(button => {
+document.querySelectorAll(".cart-add-btn").forEach(button => {
   button.addEventListener("click", () => {
     if (button.dataset.bundle === "true") {
       selectBundle();
@@ -121,7 +123,8 @@ document.querySelectorAll(".add-btn").forEach(button => {
       name: button.dataset.name,
       price: Number(button.dataset.price),
       detail: "Single-app license",
-      product: button.dataset.product
+      product: button.dataset.product,
+      stripeUrl: stripePaymentLinks[button.dataset.product]
     });
     renderCart();
     showToast(`${button.dataset.name} added to cart`);
@@ -142,23 +145,15 @@ closeCart.addEventListener("click", closeCartDrawer);
 overlay.addEventListener("click", closeCartDrawer);
 
 checkoutButton.addEventListener("click", () => {
-  closeCartDrawer();
-  checkoutModal.showModal();
-});
-
-closeModal.addEventListener("click", () => checkoutModal.close());
-
-checkoutModal.addEventListener("click", event => {
-  if (event.target === checkoutModal) checkoutModal.close();
-});
-
-checkoutForm.addEventListener("submit", event => {
-  event.preventDefault();
   if (!cart.length) {
     showToast("Add a product before continuing to checkout");
     return;
   }
 
-  const product = cart.length === 1 ? cart[0].product : "MultipleApps";
-  window.location.assign(`./success.html?order_id=TEST123&product=${encodeURIComponent(product)}`);
+  if (cart.length === 1 && cart[0].stripeUrl) {
+    window.location.assign(cart[0].stripeUrl);
+    return;
+  }
+
+  showToast("Choose one app or switch to the all-in-one bundle to check out");
 });
